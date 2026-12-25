@@ -1,33 +1,62 @@
-#include <iostream>
-#include "StrukturDataEvent.cpp"
-#include "PublicFunction.cpp"
+#include "Detail.h"
+#include "PublicFunction.h"
 
 using namespace std;
 
 extern vector<DetailEvent> event_lengkap;
+extern Order order;
 
+/*
+Halaman bagian detail event, supaya user bisa melihat keseluruhan detail dari event tertentu.
+Setelah melihat detail event, user bisa melanjutkan ke pemesanan tiket tersebut.
+*/
 void DetailEventPage(DetailEvent event_lengkap)
 {
-    HeaderMaker(" " + event_lengkap.nama_event + " ");
-    cout << "Tanggal: " << event_lengkap.tanggal << "/" << event_lengkap.bulan << "/" << event_lengkap.tahun << endl;
-    cout << "Waktu: " << event_lengkap.jam << ":" << event_lengkap.menit << endl;
-    cout << endl;
-
-    HeaderMaker(" Tentang Acara ");
-    cout << event_lengkap.tentang_acara << endl;
-    cout << endl;
-
-    cout << "Jumlah Band: " << event_lengkap.jumlah_band << endl;
-    cout << "Daftar Band:" << endl;
-    for (const auto &band : event_lengkap.band)
+    while (true)
     {
-        cout << "- " << band.nama_band << " (Vokalis: " << band.nama_vokalis << ")" << endl;
-    }
+        HeaderMaker(" " + event_lengkap.nama_event + " ");
+        cout << "Tanggal: " << event_lengkap.tanggal << "/" << event_lengkap.bulan << "/" << event_lengkap.tahun << endl;
+        cout << "Waktu: " << event_lengkap.jam << ":" << event_lengkap.menit << endl;
+        cout << endl;
 
-    cout << endl;
-    cout << "Harga Tiket: Rp" << event_lengkap.harga_tiket << endl;
+        HeaderMaker(" Tentang Acara ");
+        cout << event_lengkap.tentang_acara << endl;
+        cout << endl;
+
+        cout << "Jumlah Band: " << event_lengkap.jumlah_band << endl;
+        cout << "Daftar Band:" << endl;
+        for (const auto &band : event_lengkap.band)
+        {
+            cout << "- " << band.nama_band << " (Vokalis: " << band.nama_vokalis << ")" << endl;
+        }
+
+        cout << endl;
+        cout << "Harga Tiket: Rp" << event_lengkap.harga_tiket << endl;
+        cout << endl;
+        cout << endl;
+
+        int pilihan;
+        if (event_lengkap.jumlah_tiket != event_lengkap.quota_tiket) {
+            cout << "1. Pesan Tiket" << endl;
+        } else {
+            cout << "Maaf, tiket untuk event ini sudah habis." << endl;
+        }
+        cout << "2. Kembali ke pencarianmu" << endl;
+        cin >> pilihan;
+
+        if (pilihan == 1 && event_lengkap.jumlah_tiket != event_lengkap.quota_tiket) {
+            order.event_lengkap.push_back(event_lengkap);
+            OrderPage(order, event_lengkap);
+            break;
+        } else if (pilihan == 2) {
+            return;
+        } else {
+            cout << "Pilihan tidak valid. Silakan coba lagi." << endl;
+        }
+    }
 }
 
+// Sebagai pencari event sesuai id yang dipilih oleh user.
 void DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id)
 {
     for (int i = 0; i < event_lengkap.size(); i++)
@@ -40,22 +69,25 @@ void DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id)
     }
 }
 
-int main()
+/*
+Halaman bagian pencarian detail event berdasarkan ID,
+supaya user bisa memilih event yang diinginakan.
+*/
+void EventMainMenu(vector<DetailEvent> &event_lengkap)
 {
-    HeaderMaker(" Detail Event Page ");
-
-    int pilih_event;
-    cout << "Pilih Event : " << endl;
-
-    for (int i = 0; i < event_lengkap.size(); i++)
+    while (true)
     {
-        cout << event_lengkap[i].id << ". " << event_lengkap[i].nama_event << endl;
+        HeaderMaker(" Pencarian Event ");
+        cout << "Daftar Event:" << endl;
+        for (int i = 0; i < event_lengkap.size(); i++)
+        {
+            cout << event_lengkap[i].id << ". " << event_lengkap[i].nama_event << endl;
+        }
+
+        int pilih_event;
+        cout << "Pilih Event : ";
+        cin >> pilih_event;
+
+        DetailEventPageFinder(event_lengkap, pilih_event);
     }
-
-    cout << "Pilihan : ";
-    cin >> pilih_event;
-
-    cout << endl;
-
-    DetailEventPageFinder(event_lengkap, pilih_event);
 }

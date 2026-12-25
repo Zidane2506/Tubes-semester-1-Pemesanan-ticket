@@ -1,12 +1,10 @@
-#include<iostream>
-using namespace std;
+#include "PublicFunction.h"
 
-// Function permbuat '==='
-void HeaderMaker(string teks)
+void HeaderMaker(const string& teks)
 {
-	string garis(teks.length(), '=');
+    string garis(teks.length(), '=');
 
-	cout << garis << endl;
-	cout << teks << endl;
-	cout << garis << endl;
+    cout << garis << endl;
+    cout << teks << endl;
+    cout << garis << endl;
 }
