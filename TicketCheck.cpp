@@ -1,12 +1,12 @@
 #include "TicketCheck.h"
 
-int HistoryCounter(const vector<Order> &order, const Account &akun)
+int HistoryCounter(const vector<Order> &daftar_order, const Account &akun)
 {
     int jumlah_history = 0;
 
-    for (int i = 0; i < order.size(); i++)
+    for (int i = 0; i < daftar_order.size(); i++)
     {
-        if (order[i].user_id == akun.user_id)
+        if (daftar_order[i].user_id == akun.user_id)
         {
             jumlah_history++;
         }
@@ -15,28 +15,44 @@ int HistoryCounter(const vector<Order> &order, const Account &akun)
     return jumlah_history;
 }
 
-void DetailTicketList(const vector<Order> &order, const Account &akun)
+void DetailTicketList(const vector<Order> &daftar_order, const Account &akun)
 {
-    for (int i = 0; i < order.size(); i++)
+    int nomor = 1;
+    for (int i = 0; i < daftar_order.size(); i++)
     {
-        if (order[i].user_id == akun.user_id)
+        if (daftar_order[i].user_id == akun.user_id)
         {
-            cout << "Pemesanan " << i << endl;
+            cout << "Pemesanan " << nomor << endl;
             cout << "---------------------------------------------------" << endl;
-            cout << "Order ID : " << order[i].order_id << endl;
-            cout << "Nama Event : " << order[i].event_lengkap.nama_event << endl;
-            cout << "Status Pembayaran : " << order[i].status_pembayaran << endl;
-            cout << "Total Harga : " << order[i].total_harga << endl;
+            cout << "Order ID : " << daftar_order[i].order_id << endl;
+            cout << "Nama Event : " << daftar_order[i].event_lengkap.nama_event << endl;
+            cout << "Status Pembayaran : " << daftar_order[i].status_pembayaran << endl;
+            cout << "Total Harga : " << daftar_order[i].total_harga << endl;
+
+            cout << endl;
+            cout << "Daftar tiket : " << endl;
+            for (int j = 0; j < daftar_order[i].tiket.size(); j++)
+            {
+                if (j % 2 != 0)
+                {
+                    cout << "* ";
+                }
+                cout << "Ticket ID : " << daftar_order[i].tiket[j].ticket_id << endl;
+            }
+
             cout << "---------------------------------------------------" << endl;
+
+            nomor++;
         }
     }
 }
 
-void PurchaseHistory(vector<Order> &order, const Account &akun)
+void PurchaseHistory(const vector<Order> &order, const Account &akun)
 {
-    int total_history = HistoryCounter(order, akun);
     while (true)
     {
+        int total_history = HistoryCounter(order, akun);
+
         HeaderMaker("# Riwayat Pembelian #");
         cout << "Total Pembelian : " << total_history;
         cout << endl;
@@ -58,7 +74,13 @@ void PurchaseHistory(vector<Order> &order, const Account &akun)
         if (pilihan == 1)
         {
             return;
-        } else if (pilihan != 0) {
+        }
+        else if (pilihan == 0)
+        {
+            return;
+        }
+        else if (pilihan != 0)
+        {
             cout << "Pilihan tidak valid" << endl;
         }
     }

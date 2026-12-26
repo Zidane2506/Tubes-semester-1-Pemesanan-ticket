@@ -8,6 +8,7 @@
 using namespace std;
 
 vector<Order> order;
+vector<Order> daftar_order;
 
 // Halaman Login Register
 void AuthenticationSection(vector<Account> &Akunn, int &ist_login, int &user_usedd, int &user_rn)
@@ -46,11 +47,11 @@ void AuthenticationSection(vector<Account> &Akunn, int &ist_login, int &user_use
 }
 
 // Halaman Main Menu
-void MainMenuSection(int& login_y,const Account &Akun, vector<DetailEvent> &event_lengkap, vector<Order> &order) {
+void MainMenuSection(int& login_y,const Account &akun, vector<DetailEvent> &event_lengkap, vector<Order> &daftar_order) {
     int pilihan;
 
     while (login_y == 1) {
-        HeaderMaker("# Hi, " + Akun.user.username + ". Apa yang ini and lakukan sekarang? #");
+        HeaderMaker("# Hi, " + akun.user.username + ". Apa yang ini and lakukan sekarang? #");
         cout << "1. Cari event" << endl;
         cout << "2. Cek tiket" << endl;
         cout << "3. Logout" << endl;
@@ -61,10 +62,10 @@ void MainMenuSection(int& login_y,const Account &Akun, vector<DetailEvent> &even
         switch (pilihan)
         {
         case 1 :
-            EventMainMenu(event_lengkap);
+            EventMainMenu(event_lengkap, daftar_order, akun);
             break;
         case 2 :
-            PurchaseHistory(order, Akun);
+            PurchaseHistory(daftar_order, akun);
             break;
         case 3 :
             cout << "Logout Berhasil" << endl;

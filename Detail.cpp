@@ -10,7 +10,7 @@ extern Order order;
 Halaman bagian detail event, supaya user bisa melihat keseluruhan detail dari event tertentu.
 Setelah melihat detail event, user bisa melanjutkan ke pemesanan tiket tersebut.
 */
-void DetailEventPage(DetailEvent &event_lengkap)
+void DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, const Account &akun)
 {
     while (true)
     {
@@ -46,7 +46,7 @@ void DetailEventPage(DetailEvent &event_lengkap)
 
         if (pilihan == 1 && event_lengkap.jumlah_tiket < event_lengkap.quota_tiket) {
             Order order_baru;
-            OrderPage(order_baru, event_lengkap);
+            OrderPage(order_baru, event_lengkap, daftar_order, akun.user_id);
             break;
         } else if (pilihan == 2) {
             return;
@@ -57,13 +57,13 @@ void DetailEventPage(DetailEvent &event_lengkap)
 }
 
 // Sebagai pencari event sesuai id yang dipilih oleh user.
-void DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id)
+void DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id, vector<Order> &daftar_order, const Account &akun)
 {
     for (int i = 0; i < event_lengkap.size(); i++)
     {
         if (event_lengkap[i].id == id)
         {
-            DetailEventPage(event_lengkap[i]);
+            DetailEventPage(event_lengkap[i], daftar_order, akun);
             break;
         }
     }
@@ -73,7 +73,7 @@ void DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id)
 Halaman bagian pencarian detail event berdasarkan ID,
 supaya user bisa memilih event yang diinginakan.
 */
-void EventMainMenu(vector<DetailEvent> &event_lengkap)
+void EventMainMenu(vector<DetailEvent> &event_lengkap, vector<Order> &daftar_order, const Account &akun)
 {
     while (true)
     {
@@ -95,6 +95,6 @@ void EventMainMenu(vector<DetailEvent> &event_lengkap)
             return;
         }
 
-        DetailEventPageFinder(event_lengkap, pilih_event);
+        DetailEventPageFinder(event_lengkap, pilih_event, daftar_order, akun);
     }
 }

@@ -6,10 +6,10 @@
 #include "PublicFunction.h"
 using namespace std;
 
-int HistoryCounter(const vector<Order> &order, const Account &akun);
+int HistoryCounter(const vector<Order> &daftar_order, const Account &akun);
 
-void DetailTicketList(const vector<Order> &order, const Account &akun);
+void DetailTicketList(const vector<Order> &daftar_order, const Account &akun);
 
-void PurchaseHistory(vector<Order> &order, const Account &akun);
+void PurchaseHistory(const vector<Order> &order, const Account &akun);
 
 #endif
