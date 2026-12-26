@@ -10,7 +10,7 @@ extern Order order;
 Halaman bagian detail event, supaya user bisa melihat keseluruhan detail dari event tertentu.
 Setelah melihat detail event, user bisa melanjutkan ke pemesanan tiket tersebut.
 */
-void DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, const Account &akun)
+int DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, const Account &akun)
 {
     while (true)
     {
@@ -47,9 +47,9 @@ void DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, co
         if (pilihan == 1 && event_lengkap.jumlah_tiket < event_lengkap.quota_tiket) {
             Order order_baru;
             OrderPage(order_baru, event_lengkap, daftar_order, akun.user_id);
-            break;
+            return 1;
         } else if (pilihan == 2) {
-            return;
+            return 0;
         } else {
             cout << "Pilihan tidak valid. Silakan coba lagi." << endl;
         }
@@ -57,16 +57,17 @@ void DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, co
 }
 
 // Sebagai pencari event sesuai id yang dipilih oleh user.
-void DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id, vector<Order> &daftar_order, const Account &akun)
+int DetailEventPageFinder(vector<DetailEvent> &event_lengkap, int id, vector<Order> &daftar_order, const Account &akun)
 {
     for (int i = 0; i < event_lengkap.size(); i++)
     {
         if (event_lengkap[i].id == id)
         {
-            DetailEventPage(event_lengkap[i], daftar_order, akun);
-            break;
+            return DetailEventPage(event_lengkap[i], daftar_order, akun);
         }
     }
+
+    return 0;
 }
 
 /*
@@ -85,13 +86,19 @@ void EventMainMenu(vector<DetailEvent> &event_lengkap, vector<Order> &daftar_ord
         }
         cout << endl;
 
-        cout << "-1 untuk kemabli" << endl;
+        cout << "-1 untuk kembali" << endl;
 
         int pilih_event;
         cout << "Pilih Event : ";
         cin >> pilih_event;
         
         if (pilih_event == -1) {
+            return;
+        }
+
+        int status = DetailEventPageFinder(event_lengkap, pilih_event,daftar_order, akun);
+
+        if (status == 1) {
             return;
         }
 

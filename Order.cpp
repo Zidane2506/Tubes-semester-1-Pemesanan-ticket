@@ -2,7 +2,7 @@
 #include "PublicFunction.h"
 #include <variant>
 
-int special_id = 10000;
+int special_id = 10001;
 
 vector<PaymentMethod> daftar_pembayaran = {
     // Bagian Bank
@@ -323,8 +323,8 @@ void OrderPage(Order &order, DetailEvent &event_lengkap, vector<Order> &daftar_o
                 for (int i = 0; i < order.jumlah_tiket; i++) {
                     Ticket tiket_baru;
 
-                    tiket_baru.ticket_id = special_id;
-                    tiket_baru.event_id = event_lengkap.base_ticket_id;
+                    tiket_baru.ticket_id = event_lengkap.base_ticket_id + to_string(special_id);
+                    tiket_baru.event_id = event_lengkap.id;
 
                     order.tiket.push_back(tiket_baru);
 

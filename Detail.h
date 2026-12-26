@@ -10,9 +10,9 @@
 using namespace std;
 
 // Deklarasi function
-void DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, const Account &akun);
+int DetailEventPage(DetailEvent &event_lengkap, vector<Order> &daftar_order, const Account &akun);
 
-void DetailEventPageFinder(vector<DetailEvent>& event_lengkap, int id, vector<Order> &daftar_order, const Account &akun);
+int DetailEventPageFinder(vector<DetailEvent>& event_lengkap, int id, vector<Order> &daftar_order, const Account &akun);
 
 void EventMainMenu(vector<DetailEvent>& event_lengkap, vector<Order> &daftar_order, const Account &akun);
 

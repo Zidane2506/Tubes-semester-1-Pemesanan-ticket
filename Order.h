@@ -34,8 +34,8 @@ using PaymentMethod = variant<Bank, Ewallet, VirtualAccount>;
 // Data tiket
 struct Ticket
 {
-    int ticket_id;
-    string event_id;
+    string ticket_id;
+    int event_id;
 };
 
 // Data pemesanan
