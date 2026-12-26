@@ -26,7 +26,7 @@ struct Order
     int total_harga;
     string status_pembayaran;
     vector<Ticket> tiket;
-    vector<DetailEvent> event_lengkap;
+    DetailEvent event_lengkap;
 };
 
 // Function Prototype

@@ -10,7 +10,7 @@ extern Order order;
 Halaman bagian detail event, supaya user bisa melihat keseluruhan detail dari event tertentu.
 Setelah melihat detail event, user bisa melanjutkan ke pemesanan tiket tersebut.
 */
-void DetailEventPage(DetailEvent event_lengkap)
+void DetailEventPage(DetailEvent &event_lengkap)
 {
     while (true)
     {
@@ -25,9 +25,9 @@ void DetailEventPage(DetailEvent event_lengkap)
 
         cout << "Jumlah Band: " << event_lengkap.jumlah_band << endl;
         cout << "Daftar Band:" << endl;
-        for (const auto &band : event_lengkap.band)
+        for (int i = 0; i < event_lengkap.band.size(); i++)
         {
-            cout << "- " << band.nama_band << " (Vokalis: " << band.nama_vokalis << ")" << endl;
+            cout << "- " << event_lengkap.band[i].nama_band << " (Vokalis: " << event_lengkap.band[i].nama_vokalis << ")" << endl;
         }
 
         cout << endl;
@@ -36,7 +36,7 @@ void DetailEventPage(DetailEvent event_lengkap)
         cout << endl;
 
         int pilihan;
-        if (event_lengkap.jumlah_tiket != event_lengkap.quota_tiket) {
+        if (event_lengkap.jumlah_tiket < event_lengkap.quota_tiket) {
             cout << "1. Pesan Tiket" << endl;
         } else {
             cout << "Maaf, tiket untuk event ini sudah habis." << endl;
@@ -44,9 +44,9 @@ void DetailEventPage(DetailEvent event_lengkap)
         cout << "2. Kembali ke pencarianmu" << endl;
         cin >> pilihan;
 
-        if (pilihan == 1 && event_lengkap.jumlah_tiket != event_lengkap.quota_tiket) {
-            order.event_lengkap.push_back(event_lengkap);
-            OrderPage(order, event_lengkap);
+        if (pilihan == 1 && event_lengkap.jumlah_tiket < event_lengkap.quota_tiket) {
+            Order order_baru;
+            OrderPage(order_baru, event_lengkap);
             break;
         } else if (pilihan == 2) {
             return;
@@ -83,10 +83,17 @@ void EventMainMenu(vector<DetailEvent> &event_lengkap)
         {
             cout << event_lengkap[i].id << ". " << event_lengkap[i].nama_event << endl;
         }
+        cout << endl;
+
+        cout << "-1 untuk kemabli" << endl;
 
         int pilih_event;
         cout << "Pilih Event : ";
         cin >> pilih_event;
+        
+        if (pilih_event == -1) {
+            return;
+        }
 
         DetailEventPageFinder(event_lengkap, pilih_event);
     }

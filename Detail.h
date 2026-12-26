@@ -9,7 +9,7 @@
 using namespace std;
 
 // Deklarasi function
-void DetailEventPage(DetailEvent event_lengkap);
+void DetailEventPage(DetailEvent &event_lengkap);
 
 void DetailEventPageFinder(vector<DetailEvent>& event_lengkap, int id);
 
