@@ -317,8 +317,11 @@ void OrderPage(Order &order, DetailEvent &event_lengkap, vector<Order> &daftar_o
         {
             if (PaymentPage(order))
             {
+                order.order_id = daftar_order.size() + 1;
                 order.user_id = user_id;
                 order.event_lengkap = event_lengkap;
+
+                event_lengkap.jumlah_tiket += order.jumlah_tiket;
 
                 for (int i = 0; i < order.jumlah_tiket; i++) {
                     Ticket tiket_baru;

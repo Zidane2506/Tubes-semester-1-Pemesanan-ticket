@@ -19,7 +19,7 @@ struct Band
 struct DetailEvent
 {
     string base_ticket_id;
-    int jumlah_tiket;
+    int jumlah_tiket = 0;
     int quota_tiket;
     int id;
     int tanggal, bulan, tahun;

@@ -30,7 +30,8 @@ void DetailTicketList(const vector<Order> &daftar_order, const Account &akun)
             cout << "Total Harga : " << daftar_order[i].total_harga << endl;
 
             cout << endl;
-            cout << "Daftar tiket : " << endl;
+            cout << "Daftar tiket : " << endl;            
+
             for (int j = 0; j < daftar_order[i].tiket.size(); j++)
             {
                 if (j % 2 != 0)
@@ -72,10 +73,6 @@ void PurchaseHistory(const vector<Order> &order, const Account &akun)
         cin >> pilihan;
 
         if (pilihan == 1)
-        {
-            return;
-        }
-        else if (pilihan == 0)
         {
             return;
         }

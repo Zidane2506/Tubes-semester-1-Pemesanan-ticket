@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include "Order.h"
+#include "PublicFunction.h"
 
 using namespace std;
 

@@ -20,6 +20,7 @@ void AuthenticationSection(vector<Account> &Akunn, int &ist_login, int &user_use
         cout << "Selamat Datang, Harap daftar atau login terlebih dahulu" << endl;
         cout << "1. Sign Up" << endl;
         cout << "2. Sign In" << endl;
+        cout << "3. Keluar" << endl;
 
         cout << "Pilihan : ";
         cin >> sign_in__or__sign_up;
@@ -35,45 +36,88 @@ void AuthenticationSection(vector<Account> &Akunn, int &ist_login, int &user_use
             SignIn(Akunn, user_rn, user_usedd, ist_login);
             break;
         case 3:
-            // Login khusus admin, hidden
-            SignIn(Akunn, user_rn, user_usedd, ist_login);
-            break;
-        default:
             cout << "Keluar Aplikasi..." << endl;
             ist_login = -1; // Untuk keluar dari loop
             break;
+        default:
+            HeaderMaker("!!! Pilihan tidak valid !!!");
         }
     }
 }
 
 // Halaman Main Menu
-void MainMenuSection(int& login_y,const Account &akun, vector<DetailEvent> &event_lengkap, vector<Order> &daftar_order) {
+void MainMenuSection(int &login_y, const Account &akun, const vector<Account> &daftar_akun, vector<DetailEvent> &event_lengkap, vector<Order> &daftar_order, vector<Band> &band)
+{
     int pilihan;
 
-    while (login_y == 1) {
+    while (login_y == 1)
+    {
         HeaderMaker("# Hi, " + akun.user.username + ". Apa yang ini and lakukan sekarang? #");
-        cout << "1. Cari event" << endl;
-        cout << "2. Cek tiket" << endl;
-        cout << "3. Logout" << endl;
-
-        cout << "Pilihan : ";
-        cin >> pilihan;
-
-        switch (pilihan)
+        if (akun.user.role == "User")
         {
-        case 1 :
-            EventMainMenu(event_lengkap, daftar_order, akun);
-            break;
-        case 2 :
-            PurchaseHistory(daftar_order, akun);
-            break;
-        case 3 :
-            cout << "Logout Berhasil" << endl;
-            login_y = 0;
-            break;
-        default:
-            cout << "Pilihan tidak valid" << endl;
-            break;
+
+            cout << "1. Cari event" << endl;
+            cout << "2. Cek tiket" << endl;
+            cout << "3. Logout" << endl;
+        }
+        else if (akun.user.role == "Admin")
+        {
+            cout << "1. Buat Band" << endl;
+            cout << "2. Buat event" << endl;
+            cout << "3. Cek event" << endl;
+            cout << "4. Cek list user" << endl;
+            cout << "5. Logout" << endl;
+        }
+
+        if (akun.user.role == "User")
+        {
+            cout << "Pilihan : ";
+            cin >> pilihan;
+
+            switch (pilihan)
+            {
+            case 1:
+                EventMainMenu(event_lengkap, daftar_order, akun);
+                break;
+            case 2:
+                PurchaseHistory(daftar_order, akun);
+                break;
+            case 3:
+                cout << "Logout Berhasil" << endl;
+                login_y = 0;
+                break;
+            default:
+                cout << "Pilihan tidak valid" << endl;
+                break;
+            }
+        }
+        else if (akun.user.role == "Admin")
+        {
+            cout << "Pilihan : ";
+            cin >> pilihan;
+
+            switch (pilihan)
+            {
+            case 1:
+                BandMakerPage(band);
+                break;
+            case 2:
+                EventMaker(event_lengkap, band);
+                break;
+            case 3:
+                ListEvent(event_lengkap);
+                break;
+            case 4:
+                ListUser(daftar_akun);
+                break;
+            case 5:
+                cout << "Logout Berhasil" << endl;
+                login_y = 0;
+                break;
+            default:
+                cout << "Pilihan tidak valid" << endl;
+                break;
+            }
         }
     }
 }
@@ -83,30 +127,35 @@ int main()
     // Buat akun user
     vector<Account> Akun{
         {
+            // User_id
             0,
-            "Admin",
-            "AdminBadungan",
-            "AkunAdminWoy",
+            // User user
+            {
+                // Role
+                "Admin",
+                // Username
+                "Admin",
+                // Password
+                "Admin123",
+            },
         },
-        {
-            1,
-            "User",
-            "AkunDummy",
-            "testing1",
-        }
-
     };
-    int user_sekarang = 2;
+    // jumlah user
+    int user_sekarang = 1;
+    // User digunakan
     int user_used = -1;
+    // Indikator apakah sedang login
     int is_login = 0;
 
     // =====================================================
 
-    while (is_login != -1) {
+    while (is_login != -1)
+    {
         AuthenticationSection(Akun, is_login, user_used, user_sekarang);
 
-        while (is_login == 1) {
-            MainMenuSection(is_login, Akun[user_used], event_lengkap, order);
+        while (is_login == 1)
+        {
+            MainMenuSection(is_login, Akun[user_used], Akun, event_lengkap, order, band);
         }
     }
 
